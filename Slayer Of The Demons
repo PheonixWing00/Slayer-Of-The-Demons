@@ -1,0 +1,63 @@
+import pygame
+import sys
+
+# Initialize game
+pygame.init()
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Breath of Frost: The Sentinel's Path")
+clock = pygame.time.Clock()
+class Character:
+def __init__(self, name, breathing_style, health, power):
+        self.name = name
+        self.breathing_style = breathing_style
+        self.health = health
+        self.power = power
+
+    def attack(self, target):
+        damage = self.power
+        target.health -= damage
+        print(f"{self.name} uses {self.breathing_style} and deals {damage} damage to {target.name}!")
+class NPC:
+    def __init__(self, name, role, dialogue):
+        self.name = name
+        self.role = role
+        self.dialogue = dialogue
+
+    def speak(self):
+        print(f"{self.name} ({self.role}): {self.dialogue}")class Location:
+    def __init__(self, name, description, connected_locations):
+        self.name = name
+        self.description = description
+        self.connected_locations = connected_locations
+
+    def explore(self):
+        print(f"You arrive at {self.name}. {self.description}")
+        print("You can travel to:", ", ".join(self.connected_locations))def battle(player, enemy):
+    while player.health > 0 and enemy.health > 0:
+        player.attack(enemy)
+        if enemy.health <= 0:
+            print(f"{enemy.name} is defeated!")
+            break
+        enemy.attack(player)
+        if player.health <= 0:
+            print(f"{player.name} has fallen...")
+            breakdef main():
+    yukinari = Character("Yukinari Shuichiro", "Ice Breathing", 100, 20)
+    rogue_breather = Character("Rogue Breather", "Twisted Fire", 80, 15)
+
+    ardyn.speak()
+    glacier_caverns.explore()
+    battle(yukinari, rogue_breather)
+
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+        screen.fill((0, 0, 50))  # Dark blue background
+        pygame.display.flip()
+        clock.tick(60)
+
+main()
